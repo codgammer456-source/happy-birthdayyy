@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher Birthday Card</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:linear-gradient(135deg,#6aa9ff,#b98cff,#fff);overflow:hidden;display:flex;justify-content:center;align-items:center;height:100vh;color:#fff}
+.card{background:rgba(255,255,255,.18);backdrop-filter:blur(12px);padding:25px;border-radius:20px;max-width:460px;text-align:center}
+button{padding:12px 24px;border:none;border-radius:30px;background:#4a7dff;color:#fff;cursor:pointer}
+#main{display:none}.game{display:grid;grid-template-columns:repeat(2,70px);gap:10px;justify-content:center;margin:20px auto}
+.tile{height:70px;background:#ffffff33;border-radius:10px;font-size:34px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.flower,.confetti,.fire{position:absolute;pointer-events:none}
+.flower{font-size:22px;animation:f 10s linear infinite}
+.confetti{width:6px;height:6px;animation:c 3s linear infinite}
+.fire{font-size:24px;animation:b 1s forwards}
+#done{display:none;font-size:28px;margin-top:15px}
+@keyframes f{from{transform:translateY(110vh)}to{transform:translateY(-120vh)}}
+@keyframes c{from{transform:translateY(-10vh)}to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes b{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(4)}}
+</style>
+</head>
+<body>
+<div class="card">
+<div id="start">
+<h2>🎂 Happy Birthday 🌸</h2><br>
+<button onclick="openCard()">Open Birthday Card</button>
+</div>
+<div id="main">
+<p><b>Dear Teacher,</b><br><br>
+Happy Birthday! 🎉<br><br>
+I hope your special day is filled with happiness, good health, and countless blessings. Thank you for your kindness, patience, and guidance. Your encouragement means a lot to me.<br><br>
+Match the emojis below:
+</p>
+<div class="game">
+<div class="tile">?</div><div class="tile">?</div>
+<div class="tile">?</div><div class="tile">?</div>
+</div>
+<div id="done">🎆 Happy Birthday Again, Dear Teacher! 🌸</div>
+</div>
+</div>
+<script>
+function openCard(){start.style.display='none';main.style.display='block'}
+for(let i=0;i<20;i++){let x=document.createElement('div');x.className='flower';x.innerHTML=['🌸','🌼'][Math.floor(Math.random()*2)];x.style.left=Math.random()*100+'vw';document.body.appendChild(x)}
+let v=['🌸','🎂','🌸','🎂'].sort(()=>Math.random()-.5),o=[],m=0;
+document.querySelectorAll('.tile').forEach((e,i)=>e.onclick=()=>{if(e.textContent!='?')return;e.textContent=v[i];o.push(e);if(o.length==2)setTimeout(()=>{if(o[0].textContent==o[1].textContent){m++;if(m==2)win()}else o.forEach(a=>a.textContent='?');o=[]},400)});
+function win(){
+done.style.display='block';
+for(let i=0;i<50;i++){let c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background='hsl('+Math.random()*360+',100%,70%)';document.body.appendChild(c)}
+for(let i=0;i<20;i++){let f=document.createElement('div');f.className='fire';f.innerHTML='🎆';f.style.left=Math.random()*100+'vw';f.style.top=Math.random()*70+'vh';document.body.appendChild(f)}
+}
+</script>
+</body>
+</html>
